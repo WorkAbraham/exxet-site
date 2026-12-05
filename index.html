@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090a">
 <title>Exxet – Nightclub</title>
 <meta name="description" content="Exxet nightclub. Drink. Dance. Repeat.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305080a'/%3E%3Cpath d='M5 4h7l4 7 4-7h7l-7.5 12L27 28h-7l-4-7-4 7H5l7.5-12z' fill='none' stroke='%235fe6f2' stroke-width='2'/%3E%3C/svg%3E">
@@ -12,7 +13,8 @@
 <style>
 :root{--neon:#5fe6f2;--bg:#07090a;--serif:"Newsreader",Georgia,serif;--sans:"Inter",Arial,sans-serif;--ut:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#07090a}
+button{touch-action:manipulation}button:active{transform:scale(.97)}
 body{background:var(--bg);color:#fff;font-family:var(--sans);overflow-x:clip}
 body.last{overflow:hidden}
 a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
@@ -31,7 +33,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offse
 .orb.stor i{transform:scale(1.7);background:rgba(95,230,242,.14)}
 @media (pointer:fine){.cursor,.orb{display:block}}
 
-header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px 4.4vw}
+header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top)) calc(4.4vw + env(safe-area-inset-right)) 18px calc(4.4vw + env(safe-area-inset-left))}
 .date{font-family:var(--serif);font-size:18px;padding:6px 0}
 nav{display:flex;align-items:center;gap:26px}
 nav button{min-height:44px;opacity:0;transform:translateY(110%);animation:upp .8s var(--ut) forwards}
@@ -54,18 +56,18 @@ nav button:nth-child(1){animation-delay:1.2s}nav button:nth-child(2){animation-d
 .fast{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center}
 .fast>*{grid-area:1/1}
 .band{justify-self:start;width:100%;white-space:nowrap;font:700 clamp(150px,34vw,500px)/.82 "Helvetica Neue",Arial,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(95,230,242,.22);user-select:none}
-.band div{width:max-content;animation:band 40s linear infinite}
+.band div{will-change:transform;width:max-content;animation:band 40s linear infinite}
 .band div.bak{animation-direction:reverse}
 @keyframes band{to{transform:translateX(-50%)}}
-.skylt{width:min(76vw,900px);perspective:900px;z-index:1}
-.skylt h1{transform-style:preserve-3d;will-change:transform}
+.skylt{width:min(76vw,900px,150svh);perspective:900px;z-index:1}
+.skylt{will-change:transform,opacity}.skylt h1{transform-style:preserve-3d;will-change:transform}
 .skylt svg{display:block;width:100%;height:auto;overflow:visible;color:var(--neon);filter:drop-shadow(0 0 6px var(--neon)) drop-shadow(0 0 28px rgba(40,200,220,.75));animation:flimmer 7s 2.4s infinite}
 .skylt path{stroke-dasharray:1;stroke-dashoffset:1;animation:rita 2s .2s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes rita{to{stroke-dashoffset:0}}
 @keyframes flimmer{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.25}43%{opacity:1}45%{opacity:.5}46%,78%{opacity:1}79%{opacity:.7}80%{opacity:1}}
 .golv{width:min(80vw,900px);height:110px;margin-top:min(36vw,400px);background:radial-gradient(closest-side,rgba(40,200,220,.35),transparent);animation:puls 4s ease-in-out infinite alternate}
 @keyframes puls{from{opacity:.45;transform:scaleX(.85)}to{opacity:1;transform:scaleX(1.05)}}
-.scroll{align-self:end;margin-bottom:22px;width:64px;height:64px;border-radius:50%;border:1px solid #456;display:grid;place-items:center;font-size:11px;letter-spacing:.12em;z-index:2}
+.scroll{align-self:end;margin-bottom:calc(22px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:1px solid #456;display:grid;place-items:center;font-size:11px;letter-spacing:.12em;z-index:2}
 .scroll span{animation:gung 1.8s ease-in-out infinite alternate}
 @keyframes gung{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
 
@@ -91,7 +93,7 @@ body.nere .count{transform:none}body.nere .corner{opacity:1}
 .units b{display:block;font:400 24px var(--serif)}.units small{font-size:11px;letter-spacing:.14em}
 
 /* rutorna som öppnas */
-.ruta{position:fixed;inset:12px;z-index:35;background:#0e1214;overflow:auto;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ut),visibility 0s .7s}
+.ruta{overscroll-behavior:contain;position:fixed;inset:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));z-index:35;background:#0e1214;overflow:auto;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ut),visibility 0s .7s}
 .ruta.oppen{visibility:visible;clip-path:inset(0);transition:clip-path .7s var(--ut)}
 .stang{position:sticky;top:18px;margin:18px 0 0 18px;width:52px;height:52px;border-radius:50%;border:1px solid #fff;font-size:24px;z-index:2}
 .inne{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;padding:20px 6vw 60px}
@@ -110,19 +112,24 @@ body.nere .count{transform:none}body.nere .corner{opacity:1}
 @keyframes stor{0%,100%{opacity:0}62%{opacity:.8;transform:translateX(9px);clip-path:inset(22% 0 52% 0)}65%{opacity:.8;transform:translateX(-12px);clip-path:inset(60% 0 18% 0)}68%{opacity:0}}
 
 @media (max-width:760px){
-  header{padding:12px 16px}
+  header{padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+  .hero{height:145svh}
+  .big{min-height:80svh;margin-top:-32svh}
+  .slut{padding-top:20px}
   .burger{display:block}
   nav{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:30px;background:#07090a;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--ut),visibility 0s .5s}
   nav.open{visibility:visible;clip-path:inset(0);transition:clip-path .5s var(--ut)}
-  nav button{animation:none;opacity:1;transform:none}
+  nav button{animation:none;opacity:1;transform:none;min-height:56px;min-width:200px}
+  nav button:active{transform:scale(.97)}
   nav .link{font:400 38px var(--serif)}
   .skylt{width:90vw}
+  .skylt svg{filter:drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 16px rgba(40,200,220,.7))}
   .band{font-size:62vw}
   .golv{margin-top:60vw}
   .big{font-size:18vw}
   .linje{display:none}
   .rad{flex-wrap:wrap}
-  .count{right:0;justify-content:center;gap:22px;padding:16px}
+  .count{right:0;justify-content:center;gap:22px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
   .corner{display:none}
   .inne{grid-template-columns:1fr}
 }
@@ -255,46 +262,68 @@ const korn = Array.from({length:6}, () => {
   for (let i = 0; i < img.data.length; i += 4) { const v = Math.random()*255; img.data.set([v,v,v,255], i); }
   const c = document.createElement("canvas"); c.width = c.height = 256; c.getContext("2d").putImageData(img,0,0); return c;
 });
-let ruta = 0;
+// telefonen: halv upplösning bakom, färre bilder i sekunden, ritytan skapas bara om vid ändrad storlek
+const mus = matchMedia("(pointer:fine)").matches;
+let ruta = 0, bredd = 0, hojd = 0, monster;
+function storlek(){
+  if (innerWidth === bredd && innerHeight <= hojd) return;   // mobilens adressfält ska inte rita om
+  bredd = innerWidth; hojd = Math.max(innerHeight, screen.height * (mus ? 0 : 1));
+  no.width = bredd; no.height = hojd; tv.width = bredd/2; tv.height = hojd/2;
+  monster = korn.map(k => n.createPattern(k, "repeat"));
+}
 function brus(){
-  no.width = tv.width = innerWidth; no.height = tv.height = innerHeight;
-  n.fillStyle = n.createPattern(korn[ruta++ % 6], "repeat"); n.fillRect(0,0,no.width,no.height);
-  const g = t.createRadialGradient(ox,oy,0,ox,oy,Math.max(tv.width,tv.height)*.55);
+  if (document.hidden) return;
+  n.fillStyle = monster[ruta++ % 6]; n.fillRect(0,0,no.width,no.height);
+  const W = tv.width, H = tv.height, x = mus ? ox/2 : W*(.5 + .3*Math.sin(ruta/18)), y0 = mus ? oy/2 : innerHeight/4;
+  t.clearRect(0,0,W,H);
+  const g = t.createRadialGradient(x,y0,0,x,y0,Math.max(W,H)*.55);
   g.addColorStop(0,"rgba(30,150,170,.20)"); g.addColorStop(1,"rgba(30,150,170,0)");
-  t.fillStyle = g; t.fillRect(0,0,tv.width,tv.height);
-  const y = (ruta*7) % (tv.height+200) - 100;
-  t.fillStyle = "rgba(160,240,250,.035)"; t.fillRect(0,y,tv.width,60);
+  t.fillStyle = g; t.fillRect(0,0,W,H);
+  t.fillStyle = "rgba(160,240,250,.035)"; t.fillRect(0,(ruta*4) % (H+100) - 50,W,30);
   if (!lugn && ruta % 23 < 3) for (let i = 0; i < 6; i++) {
     t.fillStyle = ["rgba(95,230,242,.10)","rgba(255,60,140,.07)","rgba(255,255,255,.05)"][i%3];
-    t.fillRect(Math.random()*tv.width*.6 - 60, Math.random()*tv.height, Math.random()*tv.width, 2 + Math.random()*22);
+    t.fillRect(Math.random()*W*.6 - 30, Math.random()*H, Math.random()*W, 1 + Math.random()*11);
   }
 }
-brus(); if (lugn) addEventListener("resize", brus); else setInterval(brus, 90);
+storlek(); brus(); addEventListener("resize", () => { storlek(); brus(); });
+if (!lugn) setInterval(brus, mus ? 90 : 170);
 
 // rullning och rörelse
-function bild(){
-  const p = scrollY / innerHeight;
-  ox += (mx-ox)*.12; oy += (my-oy)*.12;
-  $(".orb").style.transform = `translate(${ox}px,${oy}px)`;
-  rx += ((my/innerHeight - .5)*-12 - rx)*.06; ry += ((mx/innerWidth - .5)*18 - ry)*.06;
-  if (!lugn) $("#tilt").style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  $("#skylt").style.transform = `scale(${1 + kl(p)*1.6})`;
-  $("#skylt").style.opacity = kl(1 - (p-.35)*1.8);
-  $(".golv").style.visibility = p > .5 ? "hidden" : "visible";
-  $("#ner").style.visibility = p > .12 ? "hidden" : "visible";
-  const mitt = $(".big").getBoundingClientRect(), d = (mitt.top + mitt.height/2 - innerHeight/2) / innerHeight;
-  alla(".rad").forEach(r => r.style.transform = lugn ? "" : `translateX(${d * +r.dataset.fart * 7}vw)`);
-  document.body.classList.toggle("nere", p > 1.4);
+const skylt = $("#skylt"), tilt = $("#tilt"), golv = $(".golv"), ner = $("#ner"), stor = $(".big"), rader = alla(".rad"), ring = $(".orb");
+let forra = -1;
+function bild(tid){
+  if (mus) {
+    ox += (mx-ox)*.12; oy += (my-oy)*.12;
+    ring.style.transform = `translate(${ox}px,${oy}px)`;
+  }
+  // utan mus vaggar skylten av sig själv
+  const malX = mus ? (my/innerHeight - .5)*-12 : Math.sin(tid/1700)*5;
+  const malY = mus ? (mx/innerWidth - .5)*18 : Math.sin(tid/2300)*9;
+  rx += (malX - rx)*.06; ry += (malY - ry)*.06;
+  if (!lugn && scrollY < innerHeight) tilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  if (scrollY !== forra) {
+    forra = scrollY;
+    const p = scrollY / innerHeight;
+    skylt.style.transform = `scale(${1 + kl(p)*(mus ? 1.6 : .12)})`;
+    skylt.style.opacity = kl(1 - (p - (mus ? .35 : .25))*(mus ? 1.8 : 3));
+    golv.style.visibility = p > .5 ? "hidden" : "visible";
+    ner.style.visibility = p > .12 ? "hidden" : "visible";
+    const m = stor.getBoundingClientRect(), d = (m.top + m.height/2 - innerHeight/2) / innerHeight;
+    rader.forEach(r => r.style.transform = lugn ? "" : `translateX(${d * +r.dataset.fart * (mus ? 7 : 4)}vw)`);
+    document.body.classList.toggle("nere", p > (mus ? 1.4 : .9));
+  }
   requestAnimationFrame(bild);
 }
-bild();
+requestAnimationFrame(bild);
 
 function nedrakning(){
   const s = EXXET.lansering ? Math.max(0, Math.floor((new Date(EXXET.lansering) - Date.now())/1000)) : 0;
   const v = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60];
   ["d","h","m","s"].forEach((id,i) => $("#"+id).textContent = String(v[i]).padStart(2,"0"));
 }
-nedrakning(); setInterval(nedrakning, 1000);
+if (EXXET.lansering) { nedrakning(); setInterval(nedrakning, 1000); }
+else $(".units").remove();                                    // inget datum = ingen nedräkning
+if (!$(".count").children.length) $(".count").remove();        // tom list visas inte
 </script>
 </body>
 </html>
