@@ -42,7 +42,7 @@ main{position:relative;z-index:2;width:100%;overflow-x:clip;height:100svh;min-he
 .klar .bit{opacity:1}
 .bg{position:absolute;background-size:cover;background-position:center;transition:filter .35s}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(8,2,10,.5),rgba(8,2,10,.12))}
-.foto-bg::after{background:radial-gradient(closest-side,rgba(4,8,12,.78),rgba(4,8,12,.35))}
+.foto-bg::after{background:radial-gradient(closest-side,rgba(4,8,12,.9),rgba(4,8,12,.5))}
 .mitt .bg::after{background:linear-gradient(115deg,transparent 35%,rgba(160,240,250,.2) 50%,transparent 65%);background-size:300% 100%;animation:skimmer 6s linear infinite}
 @keyframes skimmer{from{background-position:120% 0}to{background-position:-60% 0}}
 .etikett{position:absolute;left:0;top:0;width:max-content;max-width:var(--mb,170px);text-align:center;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.85)}
@@ -93,7 +93,9 @@ footer a{min-width:44px;min-height:44px;display:grid;place-items:center;color:va
   .boka{letter-spacing:.12em}
   .inne{grid-template-columns:1fr;gap:26px}
   footer{padding:2px 16px calc(8px + env(safe-area-inset-bottom))}
-  .units b{font-size:19px}
+  .units b{font-size:22px}
+  .units small{font-size:10.5px}
+  .kluster{touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -252,33 +254,36 @@ const DATOR = { W: 1000, H: 760, p: [[500,215],[625,380],[520,565],[385,360],[35
   bit: [[0,1,2,3],[4,0,3,5],[0,6,7,1],[1,7,8,9],[2,1,9,10],[3,2,11,12],[5,3,12,13]] };
 const MOBIL = { W: 400, H: 820, p: [[205,285],[300,405],[195,535],[100,415],[210,25],[300,140],[100,160],[8,290],[392,270],[12,545],[110,680],[388,535],[290,665],[195,795]],
   bit: [[0,1,2,3],[4,5,0,6],[5,8,1,0],[6,0,3,7],[1,11,12,2],[3,2,10,9],[2,12,13,10]] };
-let form, s = 1, djup;
+let form, s = 1, sx = 1, sy = 1, djup;
 function mall(){
   form = innerWidth > 760 ? DATOR : MOBIL;
   const m = $("main"), fot = $("footer") ? $("footer").offsetHeight : 0, fri = m.clientHeight - parseFloat(getComputedStyle(m).paddingTop) - fot - 8;   // allt ska rymmas på en skärm
-  s = Math.max(.3, Math.min((innerWidth - 12) * (form === DATOR ? .97 : 1) / form.W, fri / form.H, 1.3));
-  kluster.style.width = form.W * s + "px"; kluster.style.height = form.H * s + "px";
+  if (form === DATOR) sx = sy = Math.max(.3, Math.min((innerWidth - 12) * .97 / form.W, fri / form.H, 1.3));
+  else { sx = (innerWidth - 4) / form.W; sy = Math.max(.3, Math.min(fri / form.H, sx * 1.3)); }   // mobilen: rutorna fyller hela skärmen, kant till kant och uppifrån och ner
+  s = Math.min(sx, sy);
+  kluster.style.width = form.W * sx + "px"; kluster.style.height = form.H * sy + "px";
   const r = slump(5); djup = form.p.map((_, i) => i < 4 ? [.25 + r() * .2, r() * 7] : [.6 + r() * .9, r() * 7]);
   bitar.forEach((b, i) => {
     const pk = form.bit[i].map(k => form.p[k]), xs = pk.map(p => p[0]), ys = pk.map(p => p[1]), m = 34;
-    const bg = b.querySelector(".bg"), l = (Math.min(...xs) - m) * s, t = (Math.min(...ys) - m) * s;
+    const bg = b.querySelector(".bg"), l = (Math.min(...xs) - m) * sx, t = (Math.min(...ys) - m) * sy;
     bg.style.left = l + "px"; bg.style.top = t + "px";
-    bg.style.width = (Math.max(...xs) - Math.min(...xs) + 2 * m) * s + "px"; bg.style.height = (Math.max(...ys) - Math.min(...ys) + 2 * m) * s + "px";
+    bg.style.width = (Math.max(...xs) - Math.min(...xs) + 2 * m) * sx + "px"; bg.style.height = (Math.max(...ys) - Math.min(...ys) + 2 * m) * sy + "px";
     b._o = [l, t];
     const e = b.querySelector(".etikett"), smal = form === MOBIL;
-    e.style.setProperty("--mb", (smal ? 118 : 172) * s + "px"); e.style.setProperty("--lb", (smal ? 120 : 150) * s + "px");
-    e.style.setProperty("--fs", Math.max(13, (smal ? 15 : 20) * s) + "px"); e.style.setProperty("--fs2", Math.max(9.5, (smal ? 10 : 11) * s) + "px");
+    e.style.setProperty("--mb", (smal ? 126 * sx : 172 * s) + "px"); e.style.setProperty("--lb", (smal ? 118 * sx : 150 * s) + "px");
+    e.style.setProperty("--fs", (smal ? Math.min(21, Math.max(15, 17.5 * sx)) : Math.max(13, 20 * s)) + "px"); e.style.setProperty("--fs2", (smal ? Math.max(10.5, 11.5 * sx) : Math.max(9.5, 11 * s)) + "px");
   });
   rita(0);
 }
 let mx = 0, my = 0, ax = 0, ay = 0;
-addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
+addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });   // mus på dator, fingret på mobilen
+addEventListener("pointerdown", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
 function rita(tid){
   ax += (mx - ax) * .06; ay += (my - ay) * .06;
-  const dra = form === DATOR ? 46 : 14, gung = lugn ? 0 : (form === DATOR ? 5 : 3.5);
-  const P = form.p.map(([x, y], i) => { const [d, f] = djup[i]; return [(x + (lugn ? 0 : ax * dra * d) + Math.sin(tid / 2300 + f) * gung * d) * s, (y + (lugn ? 0 : ay * dra * d) + Math.cos(tid / 2900 + f) * gung * d) * s]; });
+  const dra = form === DATOR ? 46 : 30, gung = lugn ? 0 : (form === DATOR ? 5 : 6);
+  const P = form.p.map(([x, y], i) => { const [d, f] = djup[i]; return [(x + (lugn ? 0 : ax * dra * d) + Math.sin(tid / 2300 + f) * gung * d) * sx, (y + (lugn ? 0 : ay * dra * d) + Math.cos(tid / 2900 + f) * gung * d) * sy]; });
   bitar.forEach((b, i) => {
-    const pk = form.bit[i].map(k => P[k]), cx = pk.reduce((a, p) => a + p[0], 0) / 4, cy = pk.reduce((a, p) => a + p[1], 0) / 4, kant = 5 * s;
+    const pk = form.bit[i].map(k => P[k]), cx = pk.reduce((a, p) => a + p[0], 0) / 4, cy = pk.reduce((a, p) => a + p[1], 0) / 4, kant = form === DATOR ? 5 * s : 3.5;
     b.style.clipPath = `polygon(${pk.map(p => p[0].toFixed(1) + "px " + p[1].toFixed(1) + "px").join(",")})`;
     b.firstElementChild.style.clipPath = `polygon(${pk.map(p => { const dx = cx - p[0], dy = cy - p[1], l = Math.hypot(dx, dy) || 1; return (p[0] + dx / l * kant - b._o[0]).toFixed(1) + "px " + (p[1] + dy / l * kant - b._o[1]).toFixed(1) + "px"; }).join(",")})`;
     b.lastElementChild.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%)`;
