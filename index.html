@@ -14,13 +14,14 @@
 :root{--guld:#5fe6f2;--natt:#07090a;--plommon:#0a1518;--kant:#030506;--serif:"Cormorant Garamond","Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;--ut:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--natt)}
-body{min-height:100svh;color:#fff;font-family:var(--sans);overflow-x:clip;background:radial-gradient(120% 90% at 50% 45%,#0e2c33 0%,#0a161a 40%,#07090a 78%)}
+body{min-height:100svh;color:#fff;font-family:var(--sans);overflow-x:clip;background:radial-gradient(120% 90% at 50% 45%,#0a1a1e 0%,#080f11 40%,#07090a 78%)}
 body.last{overflow:hidden}
 a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
 button{touch-action:manipulation}
 a:focus-visible,button:focus-visible{outline:2px solid var(--guld);outline-offset:3px}
 
-#stenar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#tv,#stenar,#brus{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#brus{z-index:40;opacity:.07;image-rendering:pixelated}
 
 header{position:fixed;inset:0 0 auto 0;z-index:30;height:calc(60px + env(safe-area-inset-top));display:flex;align-items:center;gap:18px;padding:env(safe-area-inset-top) calc(22px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));background:linear-gradient(rgba(5,8,10,.92),rgba(5,8,10,.55) 70%,transparent)}
 .burger{width:44px;height:44px;position:relative;flex:none}
@@ -35,7 +36,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:30;height:calc(60px + env(safe-ar
 @media (hover:hover){.boka:hover{color:#fff}}
 .boka:active,.meny button:active,.stang:active{transform:scale(.97)}
 
-main{position:relative;z-index:2;width:100%;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-top:calc(60px + env(safe-area-inset-top))}
+main{position:relative;z-index:2;width:100%;overflow-x:clip;height:100svh;min-height:420px;display:flex;flex-direction:column;align-items:center;padding-top:calc(60px + env(safe-area-inset-top))}
 .kluster{position:relative;margin:auto;flex:none}
 .bit{position:absolute;inset:0;display:block;background:var(--kant);opacity:0;transition:opacity .9s var(--ut);transition-delay:calc(var(--n)*90ms + .15s);will-change:clip-path}
 .klar .bit{opacity:1}
@@ -91,7 +92,8 @@ footer a{min-width:44px;min-height:44px;display:grid;place-items:center;color:va
   .marke{width:88px}
   .boka{letter-spacing:.12em}
   .inne{grid-template-columns:1fr;gap:26px}
-  footer{flex-direction:column;gap:6px}
+  footer{padding:2px 16px calc(8px + env(safe-area-inset-bottom))}
+  .units b{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -107,7 +109,9 @@ footer a{min-width:44px;min-height:44px;display:grid;place-items:center;color:va
   </symbol>
 </svg>
 
+<canvas id="tv" aria-hidden="true"></canvas>
 <canvas id="stenar" aria-hidden="true"></canvas>
+<canvas id="brus" aria-hidden="true"></canvas>
 
 <header>
   <button class="burger" aria-expanded="false" aria-controls="meny" aria-label="Menu"><i></i><i></i><i></i></button>
@@ -251,8 +255,8 @@ const MOBIL = { W: 400, H: 820, p: [[205,285],[300,405],[195,535],[100,415],[210
 let form, s = 1, djup;
 function mall(){
   form = innerWidth > 760 ? DATOR : MOBIL;
-  const topp = 60, fot = $("footer").offsetHeight || 60;
-  s = form === DATOR ? Math.max(.5, Math.min(innerWidth * .97 / form.W, (innerHeight - topp - fot) / form.H, 1.3)) : Math.min((innerWidth - 12) / form.W, 1.25);
+  const m = $("main"), fot = $("footer") ? $("footer").offsetHeight : 0, fri = m.clientHeight - parseFloat(getComputedStyle(m).paddingTop) - fot - 8;   // allt ska rymmas på en skärm
+  s = Math.max(.3, Math.min((innerWidth - 12) * (form === DATOR ? .97 : 1) / form.W, fri / form.H, 1.3));
   kluster.style.width = form.W * s + "px"; kluster.style.height = form.H * s + "px";
   const r = slump(5); djup = form.p.map((_, i) => i < 4 ? [.25 + r() * .2, r() * 7] : [.6 + r() * .9, r() * 7]);
   bitar.forEach((b, i) => {
@@ -306,6 +310,37 @@ function stenbild(tid){
   }
 }
 stenlage();
+
+// ---------- från förra sidan: brus, störningar som en trasig tv-bild och ljus som följer musen ----------
+const tv = $("#tv"), tb = tv.getContext("2d"), bd = $("#brus"), bb = bd.getContext("2d");
+const korn = Array.from({ length: 6 }, () => {
+  const img = new ImageData(256, 256);
+  for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data.set([v, v, v, 255], i); }
+  const c = document.createElement("canvas"); c.width = c.height = 256; c.getContext("2d").putImageData(img, 0, 0); return c;
+});
+let rnr = 0, tbr = 0, tho = 0, monster;
+function tvlage(){
+  if (innerWidth === tbr && innerHeight <= tho) return;        // mobilens adressfält ska inte rita om
+  tbr = innerWidth; tho = Math.max(innerHeight, mus ? 0 : screen.height);
+  bd.width = tbr; bd.height = tho; tv.width = tbr / 2; tv.height = tho / 2;
+  monster = korn.map(k => bb.createPattern(k, "repeat"));
+}
+function storning(){
+  if (document.hidden) return;
+  bb.fillStyle = monster[rnr++ % 6]; bb.fillRect(0, 0, bd.width, bd.height);
+  const W = tv.width, H = tv.height, x = mus ? (ax + .5) * W : W * (.5 + .3 * Math.sin(rnr / 18)), y = mus ? (ay + .5) * innerHeight / 2 : innerHeight / 4;
+  tb.clearRect(0, 0, W, H);
+  const g = tb.createRadialGradient(x, y, 0, x, y, Math.max(W, H) * .55);
+  g.addColorStop(0, "rgba(30,150,170,.20)"); g.addColorStop(1, "rgba(30,150,170,0)");
+  tb.fillStyle = g; tb.fillRect(0, 0, W, H);
+  tb.fillStyle = "rgba(160,240,250,.035)"; tb.fillRect(0, (rnr * 4) % (H + 100) - 50, W, 30);
+  if (!lugn && rnr % 23 < 3) for (let i = 0; i < 6; i++) {
+    tb.fillStyle = ["rgba(95,230,242,.10)", "rgba(255,60,140,.07)", "rgba(255,255,255,.05)"][i % 3];
+    tb.fillRect(Math.random() * W * .6 - 30, Math.random() * H, Math.random() * W, 1 + Math.random() * 11);
+  }
+}
+tvlage(); storning(); addEventListener("resize", () => { tvlage(); storning(); });
+if (!lugn) setInterval(storning, mus ? 90 : 170);
 
 let forra = 0;
 function bild(tid){
