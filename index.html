@@ -9,212 +9,177 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305080a'/%3E%3Cpath d='M5 4h7l4 7 4-7h7l-7.5 12L27 28h-7l-4-7-4 7H5l7.5-12z' fill='none' stroke='%235fe6f2' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--neon:#5fe6f2;--bg:#07090a;--typ:"Anybody","Helvetica Neue",Arial,sans-serif;--ut:cubic-bezier(.16,1,.3,1)}
+:root{--guld:#5fe6f2;--natt:#07090a;--plommon:#0a1518;--kant:#030506;--serif:"Cormorant Garamond","Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;--ut:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#07090a}
-button{touch-action:manipulation}button:active{transform:scale(.97)}
-body{background:var(--bg);color:#fff;font-family:var(--typ);overflow-x:clip}
+html{overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--natt)}
+body{min-height:100svh;color:#fff;font-family:var(--sans);overflow-x:clip;background:radial-gradient(120% 90% at 50% 45%,#0e2c33 0%,#0a161a 40%,#07090a 78%)}
 body.last{overflow:hidden}
 a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
-::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#1c2b2e}
+button{touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:2px solid var(--guld);outline-offset:3px}
 
-/* bakgrund: brus, störningar och ljus som följer musen */
-#tv,#noise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#tv{z-index:0}
-#noise{z-index:40;opacity:.07;image-rendering:pixelated}
-.cursor,.orb{position:fixed;left:0;top:0;pointer-events:none;z-index:60;display:none}
-.cursor{width:30px;height:30px;margin:-15px}
-.cursor::before,.cursor::after{content:"";position:absolute;background:#dff}
-.cursor::before{left:15px;top:0;width:1px;height:30px}.cursor::after{top:15px;left:0;height:1px;width:30px}
-.orb i{display:block;width:54px;height:54px;margin:-27px;border-radius:50%;border:1px solid rgba(95,230,242,.6);transition:transform .25s var(--ut),background .25s}
-.orb.stor i{transform:scale(1.7);background:rgba(95,230,242,.14)}
-@media (pointer:fine){.cursor,.orb{display:block}}
+#stenar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
-header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top)) calc(4.4vw + env(safe-area-inset-right)) 18px calc(4.4vw + env(safe-area-inset-left))}
-.date{font-weight:900;font-stretch:150%;font-size:15px;padding:6px 0}
-nav{display:flex;align-items:center;gap:26px}
-nav button{min-height:44px;opacity:0;transform:translateY(110%);animation:upp .8s var(--ut) forwards}
-nav button:nth-child(1){animation-delay:1.2s}nav button:nth-child(2){animation-delay:1.3s}nav button:nth-child(3){animation-delay:1.4s}
-@keyframes upp{to{opacity:1;transform:none}}
-.rull{display:block;overflow:hidden;height:1.3em;line-height:1.3em}
-.rull b{display:block;font-weight:inherit;transition:transform .35s var(--ut)}
-.rull b::after{content:attr(data-t);display:block;color:var(--neon)}
-@media (hover:hover){button:hover .rull b{transform:translateY(-100%)}}
-.link{text-transform:uppercase;font-weight:800;font-stretch:130%;font-size:13px;text-decoration:underline;text-underline-offset:4px}
-.res{text-transform:uppercase;font-weight:800;font-stretch:130%;font-size:12px;padding:0 18px;border:1px solid var(--neon);border-radius:3px;background:rgba(5,8,10,.7)}
-.burger{display:none;width:48px;height:48px;position:relative;z-index:2}
-.burger i{position:absolute;left:11px;width:26px;height:2px;background:#fff;transition:transform .35s var(--ut),top .35s var(--ut)}
-.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:27px}
-.burger[aria-expanded=true] i:nth-child(1){top:23px;transform:rotate(45deg)}
-.burger[aria-expanded=true] i:nth-child(2){top:23px;transform:rotate(-45deg)}
+header{position:fixed;inset:0 0 auto 0;z-index:30;height:calc(60px + env(safe-area-inset-top));display:flex;align-items:center;gap:18px;padding:env(safe-area-inset-top) calc(22px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));background:linear-gradient(rgba(5,8,10,.92),rgba(5,8,10,.55) 70%,transparent)}
+.burger{width:44px;height:44px;position:relative;flex:none}
+.burger i{position:absolute;left:11px;width:22px;height:2px;background:var(--guld);transition:transform .35s var(--ut),top .35s var(--ut),opacity .2s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){top:21px;transform:rotate(-45deg)}
+.marke{display:block;width:104px;color:#fff;stroke-width:7}
+.marke svg{display:block;width:100%;height:auto;overflow:visible}
+.boka{margin-left:auto;min-height:44px;padding:0 4px;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--guld);transition:color .2s}
+@media (hover:hover){.boka:hover{color:#fff}}
+.boka:active,.meny button:active,.stang:active{transform:scale(.97)}
 
-/* öppningen */
-.hero{position:relative;height:200svh;z-index:2}
-.fast{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:100%;grid-template-rows:100%;place-items:center}
-.fast>*{grid-area:1/1}
-.band{justify-self:start;width:100%;white-space:nowrap;font:700 clamp(150px,34vw,500px)/.82 "Helvetica Neue",Arial,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(95,230,242,.22);user-select:none}
-.band div{will-change:transform;width:max-content;animation:band 40s linear infinite}
-.band div.bak{animation-direction:reverse}
-@keyframes band{to{transform:translateX(-50%)}}
-.skylt{width:min(76vw,900px,150svh);perspective:900px;z-index:1}
-.skylt{will-change:transform,opacity}.skylt h1{transform-style:preserve-3d;will-change:transform}
-.skylt svg{display:block;width:100%;height:auto;overflow:visible;color:var(--neon);filter:drop-shadow(0 0 6px var(--neon)) drop-shadow(0 0 28px rgba(40,200,220,.75));animation:flimmer 7s 2.4s infinite}
-.skylt path{stroke-dasharray:1;stroke-dashoffset:1;animation:rita 2s .2s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes rita{to{stroke-dashoffset:0}}
-@keyframes flimmer{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.25}43%{opacity:1}45%{opacity:.5}46%,78%{opacity:1}79%{opacity:.7}80%{opacity:1}}
-.golv{width:min(80vw,900px);height:110px;margin-top:min(36vw,400px);background:radial-gradient(closest-side,rgba(40,200,220,.35),transparent);animation:puls 4s ease-in-out infinite alternate}
-@keyframes puls{from{opacity:.45;transform:scaleX(.85)}to{opacity:1;transform:scaleX(1.05)}}
-.scroll{align-self:end;margin-bottom:calc(22px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:1px solid #456;display:grid;place-items:center;font-weight:700;font-size:11px;letter-spacing:.08em;z-index:2}
-.scroll span{animation:gung 1.8s ease-in-out infinite alternate}
-@keyframes gung{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+main{position:relative;z-index:2;width:100%;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-top:calc(60px + env(safe-area-inset-top))}
+.kluster{position:relative;margin:auto;flex:none}
+.bit{position:absolute;inset:0;display:block;background:var(--kant);opacity:0;transition:opacity .9s var(--ut);transition-delay:calc(var(--n)*90ms + .15s);will-change:clip-path}
+.klar .bit{opacity:1}
+.bg{position:absolute;background-size:cover;background-position:center;transition:filter .35s}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(8,2,10,.5),rgba(8,2,10,.12))}
+.foto-bg::after{background:radial-gradient(closest-side,rgba(4,8,12,.78),rgba(4,8,12,.35))}
+.mitt .bg::after{background:linear-gradient(115deg,transparent 35%,rgba(160,240,250,.2) 50%,transparent 65%);background-size:300% 100%;animation:skimmer 6s linear infinite}
+@keyframes skimmer{from{background-position:120% 0}to{background-position:-60% 0}}
+.etikett{position:absolute;left:0;top:0;width:max-content;max-width:var(--mb,170px);text-align:center;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.etikett b{display:block;font:500 var(--fs,19px)/1.12 var(--serif);letter-spacing:.09em;text-transform:uppercase}
+.etikett b::after{content:"";display:block;width:0;height:1px;margin:8px auto 0;background:var(--guld);transition:width .4s var(--ut)}
+.etikett small{display:block;margin-top:7px;font:500 var(--fs2,10.5px)/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d9eef0}
+.etikett.logga{width:var(--lb,150px);max-width:none;color:var(--guld);stroke-width:4.5;filter:drop-shadow(0 0 5px #5fe6f2) drop-shadow(0 0 22px rgba(40,200,220,.8))}
+.etikett.logga svg{display:block;width:100%;height:auto;overflow:visible}
+button.bit:focus-visible{outline:none}
+@media (hover:hover){button.bit:hover .bg{filter:brightness(1.3) saturate(1.15)}button.bit:hover .etikett b::after{width:44px}}
+button.bit:focus-visible .bg{filter:brightness(1.3) saturate(1.15)}
+button.bit:focus-visible .etikett b::after{width:44px}
+button.bit:active .bg{filter:brightness(.9)}
 
-
-/* de stora orden */
-.big{position:relative;z-index:2;min-height:150svh;display:flex;flex-direction:column;justify-content:center;gap:1vw;overflow:hidden;font-weight:900;font-stretch:150%;text-transform:uppercase;font-size:clamp(40px,10.5vw,190px);line-height:.98}
-.rad{display:flex;align-items:center;justify-content:center;gap:.18em;white-space:nowrap;will-change:transform}
-.ord{display:flex;overflow:hidden;padding-bottom:.04em}
-.ord span{display:block;transform:translateY(105%);transition:transform .8s var(--ut);transition-delay:calc(var(--i)*55ms)}
-.rad.in .ord span{transform:none}
-.linje{height:2px;width:14vw;background:var(--neon);box-shadow:0 0 12px var(--neon);transform:scaleX(0);transition:transform 1.1s .2s var(--ut)}
-.rad.in .linje{transform:scaleX(1)}
-
-.slut{position:relative;z-index:2;padding:60px 4.4vw 180px;text-align:center}
-.slut h2{font:900 clamp(36px,6vw,90px)/1 var(--typ);font-stretch:150%;text-transform:uppercase;margin-bottom:14px}
-.slut p{line-height:1.6;color:#cfd6d8}
-
-.count{position:fixed;left:0;bottom:0;z-index:20;background:#0d1315;display:flex;align-items:center;gap:28px;padding:20px 40px 20px 32px;transform:translateY(100%);transition:transform .28s ease-out}
-.corner{position:fixed;right:30px;bottom:24px;z-index:20;color:var(--neon);stroke-width:9;opacity:0;transition:opacity .28s ease-out;pointer-events:none;filter:drop-shadow(0 0 3px rgba(95,230,242,.6))}
-body.nere .count{transform:none}body.nere .corner{opacity:1}
-.count a{min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--neon)}
+footer{position:relative;z-index:2;width:100%;display:flex;align-items:center;justify-content:center;gap:22px;padding:10px 20px calc(14px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#cfd6d8}
+footer a{min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--guld)}
 .units{display:flex;gap:18px;text-align:center;font-variant-numeric:tabular-nums}
-.units b{display:block;font:900 22px var(--typ);font-stretch:130%}.units small{font-size:11px;letter-spacing:.14em}
+.units b{display:block;font:600 22px/1 var(--serif);letter-spacing:.04em;color:#fff}
+.units small{font-size:10px;letter-spacing:.18em;color:var(--guld)}
 
-/* rutorna som öppnas */
-.ruta{overscroll-behavior:contain;position:fixed;inset:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));z-index:35;background:#0e1214;overflow:auto;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ut),visibility 0s .7s}
-.ruta.oppen{visibility:visible;clip-path:inset(0);transition:clip-path .7s var(--ut)}
-.stang{position:sticky;top:18px;margin:18px 0 0 18px;width:52px;height:52px;border-radius:50%;border:1px solid #fff;font:400 26px Arial,sans-serif;z-index:2}
-.inne{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;padding:20px 6vw 60px}
-.rubrik{font:900 clamp(40px,6vw,110px)/1 var(--typ);font-stretch:150%;text-transform:uppercase}
-.rubrik span{display:block;overflow:hidden}
-.rubrik b{display:block;font-weight:inherit;transform:translateY(105%);transition:transform .9s var(--ut)}
-.oppen .rubrik b{transform:none;transition-delay:.25s}.oppen .rubrik span+span b{transition-delay:.36s}
-.text{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s var(--ut)}
-.oppen .text{opacity:1;transform:none;transition-delay:.45s}
-.text p{font:600 clamp(20px,2vw,28px)/1.35 var(--typ);margin-bottom:28px}
-.text li{list-style:none;padding:12px 0 12px 28px;position:relative;line-height:1.5;color:#cfd6d8}
-.text li::before{content:"+";font:400 17px/1.45 Arial,sans-serif;position:absolute;left:0;color:var(--neon)}
-.foto{position:relative;margin-top:34px;overflow:hidden}
+/* menyn och rutorna som öppnas */
+.meny,.ruta{position:fixed;inset:0;z-index:25;background:radial-gradient(120% 90% at 50% 30%,#10282e,#0a1316 60%,#07090a);visibility:hidden;clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%);transition:clip-path .7s var(--ut),visibility 0s .7s;overflow:auto;overscroll-behavior:contain}
+.meny.oppen,.ruta.oppen{visibility:visible;clip-path:polygon(50% -60%,160% 50%,50% 160%,-60% 50%);transition:clip-path .9s var(--ut)}
+.ruta{z-index:35}
+.meny ul{list-style:none;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:90px 20px 40px}
+.meny button{min-height:56px;padding:0 18px;font:500 clamp(28px,5vw,46px)/1.1 var(--serif);letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+@media (hover:hover){.meny button:hover{color:var(--guld)}}
+.stang{position:sticky;top:calc(14px + env(safe-area-inset-top));margin:14px 0 0 14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--guld);color:var(--guld);font:400 24px/1 Arial,sans-serif;z-index:2;background:rgba(7,9,10,.6)}
+.inne{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:start;padding:24px 6vw 70px}
+.inne.ensam{grid-template-columns:1fr;max-width:760px;text-align:center}
+.rubrik{font:500 clamp(44px,7vw,104px)/.98 var(--serif);letter-spacing:.04em;text-transform:uppercase}
+.rubrik i{display:block;font-style:italic;color:var(--guld);text-transform:none;letter-spacing:.01em}
+.streck{width:64px;height:1px;background:var(--guld);margin:26px 0}
+.ensam .streck{margin:26px auto}
+.text p{font:500 clamp(22px,2.3vw,30px)/1.35 var(--serif);margin-bottom:22px}
+.text li{list-style:none;padding:13px 0;border-top:1px solid rgba(95,230,242,.28);font-size:15px;letter-spacing:.06em;line-height:1.5;color:#cfd6d8}
+.foto{margin-top:34px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
 .foto img{display:block;width:100%;height:auto}
-.foto img+img{position:absolute;inset:0;mix-blend-mode:screen;opacity:0;animation:stor 5s steps(1) infinite}
-@keyframes stor{0%,100%{opacity:0}62%{opacity:.8;transform:translateX(9px);clip-path:inset(22% 0 52% 0)}65%{opacity:.8;transform:translateX(-12px);clip-path:inset(60% 0 18% 0)}68%{opacity:0}}
+.ruta .units{justify-content:center;gap:26px;margin-top:8px}
+.ruta .units b{font-size:clamp(40px,7vw,76px)}
+.ruta .units small{font-size:11px}
+.steg{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .8s var(--ut)}
+.oppen .steg{opacity:1;transform:none;transition-delay:.3s}
+.oppen .steg+.steg{transition-delay:.42s}
 
 @media (max-width:760px){
-  header{padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
-  .hero{height:145svh}
-  .big{min-height:80svh;margin-top:-32svh}
-  .slut{padding-top:20px}
-  .burger{display:block}
-  nav{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:30px;background:#07090a;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--ut),visibility 0s .5s}
-  nav.open{visibility:visible;clip-path:inset(0);transition:clip-path .5s var(--ut)}
-  nav button{animation:none;opacity:1;transform:none;min-height:56px;min-width:200px}
-  nav button:active{transform:scale(.97)}
-  nav .link{font:900 26px var(--typ);font-stretch:150%}
-  nav .res{font-size:14px}
-  .rubrik{font-size:12vw}
-  .skylt{width:90vw}
-  .skylt svg{filter:drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 16px rgba(40,200,220,.7))}
-  .band{font-size:62vw}
-  .golv{margin-top:60vw}
-  .big{font-size:12.6vw}
-  .linje{display:none}
-  .rad{flex-wrap:wrap}
-  .count{right:0;justify-content:center;gap:22px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-  .corner{display:none}
-  .inne{grid-template-columns:1fr}
+  .marke{width:88px}
+  .boka{letter-spacing:.12em}
+  .inne{grid-template-columns:1fr;gap:26px}
+  footer{flex-direction:column;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  nav button{opacity:1;transform:none}.ord span{transform:none}.skylt path{stroke-dashoffset:0}
+  .bit{opacity:1}.steg{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- Exxets logga: neonbokstäver efter ägarens bild -->
+  <!-- Exxets logga: samma bokstäver som på nuvarande sidan -->
   <symbol id="logo" viewBox="-4 -4 492 116">
     <path fill="none" stroke="currentColor" stroke-linejoin="round" d="M4 4H80V22H24V45H74V63H24V86H80V104H4ZM90 4H114L139 38L164 4H188L151 54L188 104H164L139 70L114 104H90L127 54ZM194 4H218L243 38L268 4H292L255 54L292 104H268L243 70L218 104H194L231 54ZM300 4H376V22H300ZM300 45H370V63H320V86H376V104H300ZM386 4H480V22H442V104H424V22H386Z"/>
   </symbol>
 </svg>
 
-<canvas id="tv" aria-hidden="true"></canvas>
-<canvas id="noise" aria-hidden="true"></canvas>
-<div class="orb" aria-hidden="true"><i></i></div>
-<div class="cursor" aria-hidden="true"></div>
+<canvas id="stenar" aria-hidden="true"></canvas>
 
 <header>
-  <div class="date" id="date"></div>
-  <nav id="menu">
-    <button class="res" data-open="res"><span class="rull"><b data-t="▽ Book a table">▽ Book a table</b></span></button>
-    <button class="link" data-open="story"><span class="rull"><b data-t="Our story">Our story</b></span></button>
-    <button class="link" data-open="talk"><span class="rull"><b data-t="Talk to us">Talk to us</b></span></button>
-  </nav>
-  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  <button class="burger" aria-expanded="false" aria-controls="meny" aria-label="Menu"><i></i><i></i><i></i></button>
+  <a class="marke" href="./" aria-label="Exxet"><svg viewBox="-4 -4 492 116"><use href="#logo"/></svg></a>
+  <button class="boka" data-open="res">Book a table</button>
 </header>
 
+<nav class="meny" id="meny" aria-label="Menu">
+  <ul>
+    <li><button data-open="open">Opening night</button></li>
+    <li><button data-open="res">Book a table</button></li>
+    <li><button data-open="story">Our story</button></li>
+    <li><button data-open="talk">Talk to us</button></li>
+    <li><button data-open="find">Find us</button></li>
+  </ul>
+</nav>
+
 <main>
-  <section class="hero">
-    <div class="fast">
-      <div class="band" aria-hidden="true"><div data-fyll="6">EXXET&nbsp;</div><div class="bak" data-fyll="6">EXXET&nbsp;</div></div>
-      <div class="golv" aria-hidden="true"></div>
-      <div class="skylt" id="skylt"><h1 id="tilt"><svg viewBox="-4 -4 492 116" role="img" aria-label="Exxet"><path pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" id="neonvag"/></svg></h1></div>
-      <button class="scroll" id="ner" aria-label="Scroll down"><span>SCROLL</span></button>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Exxet – Nightclub</h1>
+  <div class="kluster" id="kluster">
+    <div class="bit mitt" style="--n:0"><span class="bg"></span><span class="etikett logga"><svg viewBox="-4 -4 492 116" role="img" aria-label="Exxet"><use href="#logo"/></svg></span></div>
+    <button class="bit" style="--n:1" data-open="open"><span class="bg"></span><span class="etikett"><b>Opening night</b><small id="date"></small></span></button>
+    <div class="bit" style="--n:2"><span class="bg"></span><span class="etikett"><b>Drink. Dance. Repeat.</b></span></div>
+    <button class="bit" style="--n:3" data-open="story"><span class="bg foto-bg"></span><span class="etikett"><b>Our story</b><small>Behind the glass</small></span></button>
+    <button class="bit" style="--n:4" data-open="res"><span class="bg"></span><span class="etikett"><b>Book a table</b><small>Opens soon</small></span></button>
+    <button class="bit" style="--n:5" data-open="talk"><span class="bg"></span><span class="etikett"><b>Talk to us</b></span></button>
+    <button class="bit" style="--n:6" data-open="find"><span class="bg"></span><span class="etikett"><b>Find us</b><small>Kalmarsalen</small></span></button>
+  </div>
+  <footer>
+    <a id="ig" href="#" aria-label="Exxet on Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor"/></svg></a>
+    <div class="units" id="nedre">
+      <div><b data-u="d">00</b><small>DAYS</small></div><div><b data-u="h">00</b><small>HRS</small></div>
+      <div><b data-u="m">00</b><small>MIN</small></div><div><b data-u="s">00</b><small>SEC</small></div>
     </div>
-  </section>
-
-  <section class="big" aria-label="Drink. Dance. Repeat.">
-    <div class="rad" data-fart="1"><div class="ord">Drink.</div><div class="linje"></div></div>
-    <div class="rad" data-fart="-1"><div class="linje"></div><div class="ord">Dance.</div></div>
-    <div class="rad" data-fart="1"><div class="ord">Repeat.</div><div class="linje"></div></div>
-  </section>
-
-  <section class="slut">
-    <h2>Find us</h2>
-    <p>Kalmarsalen. Look up: Exxet is behind the glass.</p>
-  </section>
+  </footer>
 </main>
 
-<div class="count">
-  <a id="ig" href="#" aria-label="Exxet on Instagram"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-  <div class="units">
-    <div><b id="d">00</b><small>DAYS</small></div><div><b id="h">00</b><small>HRS</small></div>
-    <div><b id="m">00</b><small>MIN</small></div><div><b id="s">00</b><small>SEC</small></div>
+<section class="ruta" id="r-open" role="dialog" aria-modal="true" aria-label="Opening night">
+  <button class="stang" aria-label="Close">×</button>
+  <div class="inne ensam">
+    <div class="steg"><h2 class="rubrik">Opening <i>night.</i></h2><div class="streck"></div></div>
+    <div class="text steg"><p id="date2"></p>
+      <div class="units">
+        <div><b data-u="d">00</b><small>DAYS</small></div><div><b data-u="h">00</b><small>HRS</small></div>
+        <div><b data-u="m">00</b><small>MIN</small></div><div><b data-u="s">00</b><small>SEC</small></div>
+      </div></div>
   </div>
-</div>
-<svg class="corner" width="110" height="26" aria-hidden="true"><use href="#logo"/></svg>
-
+</section>
 <section class="ruta" id="r-story" role="dialog" aria-modal="true" aria-label="Our story">
   <button class="stang" aria-label="Close">×</button>
   <div class="inne">
-    <div><h2 class="rubrik"><span><b>Our</b></span><span><b>Story.</b></span></h2>
-      <div class="foto"><img src="exxet-neon.jpg" alt="The Exxet neon sign"><img src="exxet-neon.jpg" alt=""></div></div>
-    <div class="text"><p>Exxet is a nightclub behind the glass at Kalmarsalen.</p>
+    <div class="steg"><h2 class="rubrik">Our <i>story.</i></h2>
+      <div class="foto"><img src="exxet-neon.jpg" alt="The Exxet neon sign" width="1024" height="572"></div></div>
+    <div class="text steg"><div class="streck"></div><p>Exxet is a nightclub behind the glass at Kalmarsalen.</p>
       <ul><li>It looks like neon on raw concrete.</li><li>It sounds like the dance floor.</li><li>It feels like one more song.</li></ul></div>
   </div>
 </section>
 <section class="ruta" id="r-talk" role="dialog" aria-modal="true" aria-label="Talk to us">
   <button class="stang" aria-label="Close">×</button>
-  <div class="inne"><h2 class="rubrik"><span><b>Talk</b></span><span><b>To us.</b></span></h2><div class="text"><p>Contact details are coming soon.</p></div></div>
+  <div class="inne ensam"><div class="steg"><h2 class="rubrik">Talk <i>to us.</i></h2><div class="streck"></div></div><div class="text steg"><p>Contact details are coming soon.</p></div></div>
 </section>
 <section class="ruta" id="r-res" role="dialog" aria-modal="true" aria-label="Book a table">
   <button class="stang" aria-label="Close">×</button>
-  <div class="inne"><h2 class="rubrik"><span><b>Book a</b></span><span><b>Table.</b></span></h2><div class="text"><p>Table bookings open soon.</p></div></div>
+  <div class="inne ensam"><div class="steg"><h2 class="rubrik">Book a <i>table.</i></h2><div class="streck"></div></div><div class="text steg"><p>Table bookings open soon.</p></div></div>
+</section>
+<section class="ruta" id="r-find" role="dialog" aria-modal="true" aria-label="Find us">
+  <button class="stang" aria-label="Close">×</button>
+  <div class="inne ensam"><div class="steg"><h2 class="rubrik">Find <i>us.</i></h2><div class="streck"></div></div><div class="text steg"><p>Kalmarsalen. Look up: Exxet is behind the glass.</p></div></div>
 </section>
 
 <script>
-// ÄNDRA HÄR: Exxets egna uppgifter
+// ÄNDRA HÄR: Exxets egna uppgifter (samma som på nuvarande sidan)
 const EXXET = {
   datum: "26.2.27",
   lansering: "2027-02-26T22:00:00+01:00",   // öppning 26 februari 2027 kl 22 (tom = ingen nedräkning)
@@ -222,110 +187,142 @@ const EXXET = {
 };
 const $ = s => document.querySelector(s), alla = s => [...document.querySelectorAll(s)];
 const lugn = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const kl = v => Math.min(1, Math.max(0, v));
+const mus = matchMedia("(pointer:fine)").matches;
 
-$("#date").textContent = EXXET.datum;
-if (EXXET.instagram) $("#ig").href = EXXET.instagram; else $("#ig").remove();   // ingen död knapp: syns först när adressen är ifylld
-$("#neonvag").setAttribute("d", $("#logo path").getAttribute("d"));
-alla("[data-fyll]").forEach(e => e.innerHTML = e.innerHTML.repeat(+e.dataset.fyll));
-alla(".ord").forEach(o => o.innerHTML = [...o.textContent].map((c,i) => `<span style="--i:${i}">${c}</span>`).join(""));
+$("#date").textContent = EXXET.datum; $("#date2").textContent = EXXET.datum;
+if (EXXET.instagram) $("#ig").href = EXXET.instagram; else $("#ig").remove();   // ingen död knapp
 
-// meny och rutor
-const nav = $("#menu"), burger = $(".burger");
+// ---------- meny och rutor ----------
+const meny = $("#meny"), burger = $(".burger");
 let senast;
-const meny = pa => { nav.classList.toggle("open", pa); burger.setAttribute("aria-expanded", pa); document.body.classList.toggle("last", pa); };
-burger.onclick = () => meny(!nav.classList.contains("open"));
-const stang = () => { const r = $(".ruta.oppen"); if (!r) return; r.classList.remove("oppen"); document.body.classList.remove("last"); senast?.focus(); };
+const las = () => document.body.classList.toggle("last", !!$(".ruta.oppen") || meny.classList.contains("oppen"));
+const visaMeny = pa => { meny.classList.toggle("oppen", pa); burger.setAttribute("aria-expanded", pa); las(); };
+burger.onclick = () => visaMeny(!meny.classList.contains("oppen"));
+const stang = () => { const r = $(".ruta.oppen"); if (!r) return; r.classList.remove("oppen"); las(); senast?.focus(); };
 alla("[data-open]").forEach(b => b.onclick = () => {
-  meny(false); stang(); senast = b;
-  const r = $("#r-" + b.dataset.open); r.scrollTop = 0; r.classList.add("oppen"); document.body.classList.add("last");
-  setTimeout(() => r.querySelector(".stang").focus(), 60);
+  stang(); senast = meny.contains(b) ? burger : b; visaMeny(false);
+  const r = $("#r-" + b.dataset.open); r.scrollTop = 0; r.classList.add("oppen"); las();
+  setTimeout(() => r.querySelector(".stang").focus(), 80);
 });
 alla(".stang").forEach(b => b.onclick = stang);
-addEventListener("keydown", e => { if (e.key === "Escape") { stang(); meny(false); } });
-$("#ner").onclick = () => $(".big").scrollIntoView({behavior: lugn ? "auto" : "smooth"});
+addEventListener("keydown", e => { if (e.key === "Escape") { if ($(".ruta.oppen")) stang(); else visaMeny(false); } });
 
-// bokstäver och linjer kommer in när raden syns
-const syn = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), {threshold:.3});
-alla(".rad").forEach(r => syn.observe(r));
-
-// mus: hårkors, släpande ring och skylt som vrider sig
-let mx = innerWidth/2, my = innerHeight/2, ox = mx, oy = my, rx = 0, ry = 0;
-addEventListener("pointermove", e => {
-  mx = e.clientX; my = e.clientY;
-  $(".cursor").style.transform = `translate(${mx}px,${my}px)`;
-  $(".orb").classList.toggle("stor", !!e.target.closest("button,a"));
-});
-
-// störningar bakom allt, som en trasig tv-bild i turkost
-const tv = $("#tv"), t = tv.getContext("2d"), no = $("#noise"), n = no.getContext("2d");
-const korn = Array.from({length:6}, () => {
-  const img = new ImageData(256,256);
-  for (let i = 0; i < img.data.length; i += 4) { const v = Math.random()*255; img.data.set([v,v,v,255], i); }
-  const c = document.createElement("canvas"); c.width = c.height = 256; c.getContext("2d").putImageData(img,0,0); return c;
-});
-// telefonen: halv upplösning bakom, färre bilder i sekunden, ritytan skapas bara om vid ändrad storlek
-const mus = matchMedia("(pointer:fine)").matches;
-let ruta = 0, bredd = 0, hojd = 0, monster;
-function storlek(){
-  if (innerWidth === bredd && innerHeight <= hojd) return;   // mobilens adressfält ska inte rita om
-  bredd = innerWidth; hojd = Math.max(innerHeight, screen.height * (mus ? 0 : 1));
-  no.width = bredd; no.height = hojd; tv.width = bredd/2; tv.height = hojd/2;
-  monster = korn.map(k => n.createPattern(k, "repeat"));
+// ---------- ritade ytor till rutorna (inga lånade bilder) ----------
+function slump(fro){ return () => { fro |= 0; fro = fro + 0x6D2B79F5 | 0; let t = Math.imul(fro ^ fro >>> 15, 1 | fro); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function yta([a, b, ljus], fro, mangd = 1){
+  const c = document.createElement("canvas"), W = c.width = 520, H = c.height = 620, x = c.getContext("2d"), r = slump(fro);
+  let g = x.createLinearGradient(0, 0, W * (.3 + r() * .7), H); g.addColorStop(0, a); g.addColorStop(1, b);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const lx = W * (.25 + r() * .5), ly = H * (.2 + r() * .4);
+  g = x.createRadialGradient(lx, ly, 0, lx, ly, W * .7); g.addColorStop(0, ljus); g.addColorStop(1, "transparent");
+  x.globalAlpha = .55; x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 46 * mangd; i++) {                       // mjuka ljusprickar
+    const px = r() * W, py = r() * H, rad = 8 + r() * 46;
+    g = x.createRadialGradient(px, py, rad * .2, px, py, rad); g.addColorStop(0, ljus); g.addColorStop(.8, ljus); g.addColorStop(1, "transparent");
+    x.globalAlpha = .04 + r() * .16 * mangd; x.fillStyle = g; x.beginPath(); x.arc(px, py, rad, 0, 7); x.fill();
+  }
+  for (let i = 0; i < 34 * mangd; i++) {                       // slipade skärvor
+    const px = r() * W, py = r() * H, s = 10 + r() * 60, v = r() * 7;
+    x.globalAlpha = .05 + r() * .3; x.fillStyle = r() < .5 ? ljus : "#fff";
+    x.beginPath(); for (let k = 0; k < 3; k++) x.lineTo(px + Math.cos(v + k * 2.2) * s, py + Math.sin(v + k * 2.2) * s * (.4 + r() * .6)); x.fill();
+  }
+  x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
+  g = x.createRadialGradient(W / 2, H / 2, W * .25, W / 2, H / 2, W * .8); g.addColorStop(0, "transparent"); g.addColorStop(1, "rgba(3,6,8,.72)");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  return `url(${c.toDataURL("image/jpeg", .82)})`;
 }
-function brus(){
-  if (document.hidden) return;
-  n.fillStyle = monster[ruta++ % 6]; n.fillRect(0,0,no.width,no.height);
-  const W = tv.width, H = tv.height, x = mus ? ox/2 : W*(.5 + .3*Math.sin(ruta/18)), y0 = mus ? oy/2 : innerHeight/4;
-  t.clearRect(0,0,W,H);
-  const g = t.createRadialGradient(x,y0,0,x,y0,Math.max(W,H)*.55);
-  g.addColorStop(0,"rgba(30,150,170,.20)"); g.addColorStop(1,"rgba(30,150,170,0)");
-  t.fillStyle = g; t.fillRect(0,0,W,H);
-  t.fillStyle = "rgba(160,240,250,.035)"; t.fillRect(0,(ruta*4) % (H+100) - 50,W,30);
-  if (!lugn && ruta % 23 < 3) for (let i = 0; i < 6; i++) {
-    t.fillStyle = ["rgba(95,230,242,.10)","rgba(255,60,140,.07)","rgba(255,255,255,.05)"][i%3];
-    t.fillRect(Math.random()*W*.6 - 30, Math.random()*H, Math.random()*W, 1 + Math.random()*11);
+const FARG = [
+  [["#05080a", "#0c252b", "#1c8f9c"], 7, 0.45],     // mitten: mörk betong med neonsken
+  [["#062a33", "#1596a8", "#bff6fb"], 11, 1],     // opening night: klar turkos
+  [["#0a1a22", "#1f6f86", "#8fe9f2"], 23, 1],     // drink dance repeat: djup blågrön
+  null,                                           // our story: Exxets egen neonbild
+  [["#04181c", "#0f7d8c", "#d6fbff"], 41, 1.2],   // book a table: turkos
+  [["#11181b", "#3a5560", "#9adfe8"], 57, 1],     // talk to us: betonggrå
+  [["#0a1012", "#24444c", "#5fe6f2"], 71, 1]      // find us: mörk glasgrön
+];
+
+// ---------- klustret: slipade rutor som delar hörn och rör sig med musen ----------
+const kluster = $("#kluster"), bitar = alla(".bit");
+const DATOR = { W: 1000, H: 760, p: [[500,215],[625,380],[520,565],[385,360],[350,70],[215,235],[650,55],[790,210],[900,380],[760,540],[660,720],[400,680],[265,500],[100,375]],
+  bit: [[0,1,2,3],[4,0,3,5],[0,6,7,1],[1,7,8,9],[2,1,9,10],[3,2,11,12],[5,3,12,13]] };
+const MOBIL = { W: 400, H: 820, p: [[205,285],[300,405],[195,535],[100,415],[210,25],[300,140],[100,160],[8,290],[392,270],[12,545],[110,680],[388,535],[290,665],[195,795]],
+  bit: [[0,1,2,3],[4,5,0,6],[5,8,1,0],[6,0,3,7],[1,11,12,2],[3,2,10,9],[2,12,13,10]] };
+let form, s = 1, djup;
+function mall(){
+  form = innerWidth > 760 ? DATOR : MOBIL;
+  const topp = 60, fot = $("footer").offsetHeight || 60;
+  s = form === DATOR ? Math.max(.5, Math.min(innerWidth * .97 / form.W, (innerHeight - topp - fot) / form.H, 1.3)) : Math.min((innerWidth - 12) / form.W, 1.25);
+  kluster.style.width = form.W * s + "px"; kluster.style.height = form.H * s + "px";
+  const r = slump(5); djup = form.p.map((_, i) => i < 4 ? [.25 + r() * .2, r() * 7] : [.6 + r() * .9, r() * 7]);
+  bitar.forEach((b, i) => {
+    const pk = form.bit[i].map(k => form.p[k]), xs = pk.map(p => p[0]), ys = pk.map(p => p[1]), m = 34;
+    const bg = b.querySelector(".bg"), l = (Math.min(...xs) - m) * s, t = (Math.min(...ys) - m) * s;
+    bg.style.left = l + "px"; bg.style.top = t + "px";
+    bg.style.width = (Math.max(...xs) - Math.min(...xs) + 2 * m) * s + "px"; bg.style.height = (Math.max(...ys) - Math.min(...ys) + 2 * m) * s + "px";
+    b._o = [l, t];
+    const e = b.querySelector(".etikett"), smal = form === MOBIL;
+    e.style.setProperty("--mb", (smal ? 118 : 172) * s + "px"); e.style.setProperty("--lb", (smal ? 120 : 150) * s + "px");
+    e.style.setProperty("--fs", Math.max(13, (smal ? 15 : 20) * s) + "px"); e.style.setProperty("--fs2", Math.max(9.5, (smal ? 10 : 11) * s) + "px");
+  });
+  rita(0);
+}
+let mx = 0, my = 0, ax = 0, ay = 0;
+addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
+function rita(tid){
+  ax += (mx - ax) * .06; ay += (my - ay) * .06;
+  const dra = form === DATOR ? 46 : 14, gung = lugn ? 0 : (form === DATOR ? 5 : 3.5);
+  const P = form.p.map(([x, y], i) => { const [d, f] = djup[i]; return [(x + (lugn ? 0 : ax * dra * d) + Math.sin(tid / 2300 + f) * gung * d) * s, (y + (lugn ? 0 : ay * dra * d) + Math.cos(tid / 2900 + f) * gung * d) * s]; });
+  bitar.forEach((b, i) => {
+    const pk = form.bit[i].map(k => P[k]), cx = pk.reduce((a, p) => a + p[0], 0) / 4, cy = pk.reduce((a, p) => a + p[1], 0) / 4, kant = 5 * s;
+    b.style.clipPath = `polygon(${pk.map(p => p[0].toFixed(1) + "px " + p[1].toFixed(1) + "px").join(",")})`;
+    b.firstElementChild.style.clipPath = `polygon(${pk.map(p => { const dx = cx - p[0], dy = cy - p[1], l = Math.hypot(dx, dy) || 1; return (p[0] + dx / l * kant - b._o[0]).toFixed(1) + "px " + (p[1] + dy / l * kant - b._o[1]).toFixed(1) + "px"; }).join(",")})`;
+    b.lastElementChild.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%)`;
+  });
+}
+bitar.forEach((b, i) => { const bg = b.querySelector(".bg"); bg.style.backgroundImage = FARG[i] ? yta(...FARG[i]) : "url(exxet-neon.jpg)"; });
+mall(); let bw = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== bw || mus) { bw = innerWidth; mall(); stenlage(); } });
+requestAnimationFrame(() => kluster.classList.add("klar"));
+
+// ---------- ädelstenarna bakom: skärvor som vänder sig och blänker ----------
+const duk = $("#stenar"), d = duk.getContext("2d");
+const TON = ["#0f6f7d", "#1fb4c6", "#5fe6f2", "#bff6fb", "#2a4a52", "#5fe6f2"];
+let stenar = [], dw = 0, dh = 0, dpr = 1;
+function stenlage(){
+  dpr = Math.min(devicePixelRatio || 1, 1.5); dw = innerWidth; dh = Math.max(innerHeight, mus ? 0 : screen.height);
+  duk.width = dw * dpr; duk.height = dh * dpr;
+  const r = slump(99), n = Math.round(Math.min(170, dw * dh / 6500));
+  stenar = Array.from({ length: n }, () => { const z = .25 + r() * r() * 1.05; return { x: r() * dw, y: r() * dh, z, st: (6 + r() * 16) * z, v: r() * 7, vf: (r() - .5) * .5, fas: r() * 7, ff: .4 + r() * 1.1, ton: TON[Math.floor(r() * TON.length)], upp: 3 + r() * 9 }; });
+}
+function stenbild(tid){
+  const t = tid / 1000; d.setTransform(dpr, 0, 0, dpr, 0, 0); d.clearRect(0, 0, dw, dh);
+  for (const k of stenar) {
+    const vand = Math.cos(k.fas + t * k.ff), y = ((k.y - t * k.upp * k.z) % (dh + 80) + dh + 80) % (dh + 80) - 40, x = k.x - ax * 60 * k.z, bl = Math.pow(Math.abs(vand), 6);
+    d.save(); d.translate(x, y - ay * 40 * k.z); d.rotate(k.v + t * k.vf); d.scale(vand, 1);
+    d.globalAlpha = Math.min(1, (.16 + bl * .75) * Math.min(1, k.z)); d.fillStyle = bl > .7 ? "#eaffff" : k.ton;
+    d.beginPath(); d.moveTo(0, -k.st); d.lineTo(k.st * .9, k.st * .7); d.lineTo(-k.st * .9, k.st * .7); d.closePath(); d.fill();
+    d.restore();
   }
 }
-storlek(); brus(); addEventListener("resize", () => { storlek(); brus(); });
-if (!lugn) setInterval(brus, mus ? 90 : 170);
+stenlage();
 
-// rullning och rörelse
-const skylt = $("#skylt"), tilt = $("#tilt"), golv = $(".golv"), ner = $("#ner"), stor = $(".big"), rader = alla(".rad"), ring = $(".orb");
-let forra = -1;
+let forra = 0;
 function bild(tid){
-  if (mus) {
-    ox += (mx-ox)*.12; oy += (my-oy)*.12;
-    ring.style.transform = `translate(${ox}px,${oy}px)`;
-  }
-  // utan mus vaggar skylten av sig själv
-  const malX = mus ? (my/innerHeight - .5)*-12 : Math.sin(tid/1700)*5;
-  const malY = mus ? (mx/innerWidth - .5)*18 : Math.sin(tid/2300)*9;
-  rx += (malX - rx)*.06; ry += (malY - ry)*.06;
-  if (!lugn && scrollY < innerHeight) tilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-  if (scrollY !== forra) {
-    forra = scrollY;
-    const p = scrollY / innerHeight;
-    skylt.style.transform = `scale(${1 + kl(p)*(mus ? 1.6 : .12)})`;
-    skylt.style.opacity = kl(1 - (p - (mus ? .35 : .25))*(mus ? 1.8 : 3));
-    golv.style.visibility = p > .5 ? "hidden" : "visible";
-    ner.style.visibility = p > .12 ? "hidden" : "visible";
-    const m = stor.getBoundingClientRect(), d = (m.top + m.height/2 - innerHeight/2) / innerHeight;
-    rader.forEach(r => r.style.transform = lugn ? "" : `translateX(${d * +r.dataset.fart * (mus ? 7 : 4)}vw)`);
-    document.body.classList.toggle("nere", p > (mus ? 1.4 : .9));
-  }
+  if (!document.hidden && tid - forra > (mus ? 15 : 30)) { forra = tid; if (!lugn || Math.abs(mx - ax) > .001) rita(tid); if (!lugn) stenbild(tid); }
   requestAnimationFrame(bild);
 }
-requestAnimationFrame(bild);
+stenbild(0); requestAnimationFrame(bild);
 
+// ---------- nedräkning ----------
 function nedrakning(){
-  const s = EXXET.lansering ? Math.max(0, Math.floor((new Date(EXXET.lansering) - Date.now())/1000)) : 0;
-  const v = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60];
-  ["d","h","m","s"].forEach((id,i) => $("#"+id).textContent = String(v[i]).padStart(2,"0"));
+  const sek = Math.max(0, Math.floor((new Date(EXXET.lansering) - Date.now()) / 1000));
+  const v = { d: Math.floor(sek / 86400), h: Math.floor(sek / 3600) % 24, m: Math.floor(sek / 60) % 60, s: sek % 60 };
+  alla("[data-u]").forEach(e => e.textContent = String(v[e.dataset.u]).padStart(2, "0"));
 }
 if (EXXET.lansering) { nedrakning(); setInterval(nedrakning, 1000); }
-else $(".units").remove();                                    // inget datum = ingen nedräkning
-if (!$(".count").children.length) $(".count").remove();        // tom list visas inte
+else alla(".units").forEach(e => e.remove());                  // inget datum = ingen nedräkning
+if (!$("footer").children.length) $("footer").remove();
 </script>
 </body>
 </html>
